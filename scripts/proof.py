@@ -515,28 +515,26 @@ def make_glyph_grid(vf_path: Path, inspect_path: Path, cfg: dict, out_path: Path
     return canvas
 
 
-def main() -> None:
-    parser = argparse.ArgumentParser(description="Generate HarfBuzz visual proof sheets.")
-    parser.add_argument("--family", default="display", help="Family slug (default: display)")
-    args = parser.parse_args()
+def discover_families() -> list[str]:
+    return sorted(p.parent.name for p in FAMILIES_DIR.glob("*/family.toml"))
 
-    if not shutil.which("hb-view") or not shutil.which("hb-shape"):
-        raise SystemExit("HarfBuzz CLI (`hb-view` / `hb-shape`) is required. Install with `brew install harfbuzz`.")
 
-    family_dir = FAMILIES_DIR / args.family
+def proof_family(family_slug: str, *, publish: bool = False) -> None:
+    family_dir = FAMILIES_DIR / family_slug
     cfg = tomllib.loads((family_dir / "family.toml").read_text(encoding="utf-8"))
-    manifest_path = BUILD_ROOT / args.family / "manifest.json"
+    manifest_path = BUILD_ROOT / family_slug / "manifest.json"
     if not manifest_path.exists():
-        raise SystemExit(f"Build missing for '{args.family}'. Run `make build FAMILY={args.family}` first.")
+        raise SystemExit(f"Build missing for '{family_slug}'. Run `make build FAMILY={family_slug}` first.")
 
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
     vf_path = BUILD_ROOT / manifest["variable"]["ttf"]
-    inspect_path = BUILD_ROOT / args.family / "ufo-inspect.json"
+    inspect_path = BUILD_ROOT / family_slug / "ufo-inspect.json"
 
-    out_dir = PROOFS_ROOT / args.family
+    out_dir = PROOFS_ROOT / family_slug
     out_dir.mkdir(parents=True, exist_ok=True)
 
-    p1 = make_brand_specimen(vf_path, cfg, out_dir / "specimen-brand.png")
+    brand_png = out_dir / "specimen-brand.png"
+    p1 = make_brand_specimen(vf_path, cfg, brand_png)
     p2 = make_waterfall(vf_path, cfg, out_dir / "waterfall.png")
     p3 = make_kerning_proof(vf_path, cfg, out_dir / "kerning-proof.png")
     p4 = make_glyph_grid(vf_path, inspect_path, cfg, out_dir / "glyph-grid.png")
@@ -544,8 +542,7 @@ def main() -> None:
     pdf_path = out_dir / "specimen.pdf"
     p1.save(pdf_path, save_all=True, append_images=[p2, p3, p4], resolution=144.0)
 
-    # Print HarfBuzz shaping sanity trace
-    print(f"[{args.family}] Wrote proofs to {out_dir.relative_to(REPO_ROOT)}/")
+    print(f"[{family_slug}] Wrote proofs to {out_dir.relative_to(REPO_ROOT)}/")
     print("  - specimen-brand.png")
     print("  - waterfall.png")
     print("  - kerning-proof.png")
@@ -553,6 +550,34 @@ def main() -> None:
     print("  - specimen.pdf")
     print(f"  hb-shape '0utlaw' (default): {_hb_shape(vf_path, '0utlaw')}")
     print(f"  hb-shape '0utlaw' (ss01)   : {_hb_shape(vf_path, '0utlaw', features='ss01')}")
+
+    if publish:
+        pub_dir = REPO_ROOT / "docs" / "specimens"
+        pub_dir.mkdir(parents=True, exist_ok=True)
+        pub_png = pub_dir / f"{family_slug}-specimen.png"
+        pub_pdf = pub_dir / f"{family_slug}-specimen.pdf"
+        shutil.copy2(brand_png, pub_png)
+        shutil.copy2(pdf_path, pub_pdf)
+        print(f"[{family_slug}] Published -> {pub_png.relative_to(REPO_ROOT)}, {pub_pdf.relative_to(REPO_ROOT)}")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Generate HarfBuzz visual proof sheets.")
+    parser.add_argument("--family", default="display", help="Family slug (default: display)")
+    parser.add_argument("--all", action="store_true", help="Proof all active families")
+    parser.add_argument(
+        "--publish",
+        action="store_true",
+        help="Copy specimen PNG & multi-page PDF into tracked docs/specimens/ for README/docs",
+    )
+    args = parser.parse_args()
+
+    if not shutil.which("hb-view") or not shutil.which("hb-shape"):
+        raise SystemExit("HarfBuzz CLI (`hb-view` / `hb-shape`) is required. Install with `brew install harfbuzz`.")
+
+    targets = discover_families() if args.all else [args.family]
+    for slug in targets:
+        proof_family(slug, publish=args.publish)
 
 
 if __name__ == "__main__":

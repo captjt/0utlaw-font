@@ -2,6 +2,10 @@
 
 A 3-master variable humanist editorial & UI sans-serif (`wght` 300–800: Light, Regular, ExtraBold) built to pair with **Outlaw Display** and **Outlaw Mono** across `0utlaw.xyz` and `muse.0utlaw.xyz`.
 
+![Outlaw Sans v0.2.0 Specimen](../../docs/specimens/sans-specimen.png)
+
+Download the full 4-page proof sheet: [sans-specimen.pdf](../../docs/specimens/sans-specimen.pdf)
+
 ## Highlights (v0.2.0)
 
 - **3-master variable interpolation** (`Light 300` → `Regular 400` → `ExtraBold 800`, 6 static weights + variable TTF/WOFF2)

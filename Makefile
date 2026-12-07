@@ -1,7 +1,7 @@
 FAMILY ?= display
 UV := uv
 
-.PHONY: setup sources build proof qa dev tester clean help
+.PHONY: setup sources build proof specimens qa dev tester clean help
 
 help:
 	@echo "Outlaw Type Foundry — Make targets"
@@ -9,6 +9,7 @@ help:
 	@echo "  make sources [FAMILY=...]   Regenerate UFO 3 masters & Designspace from design/"
 	@echo "  make build   [FAMILY=...]   Compile variable + static TTF/OTF/WOFF2 fonts"
 	@echo "  make proof   [FAMILY=...]   Render HarfBuzz PNG & PDF proof sheets into proofs/"
+	@echo "  make specimens              Re-render and publish README PNG & PDF specimens into docs/specimens/"
 	@echo "  make qa      [FAMILY=...]   Run structural checks & FontBakery QA"
 	@echo "  make dev     [FAMILY=...]   Start live watch-rebuild + Bun type-tester (http://localhost:4390)"
 	@echo "  make tester                 Run the Bun type-tester without file watching"
@@ -25,6 +26,9 @@ build:
 
 proof:
 	$(UV) run python scripts/proof.py --family $(FAMILY)
+
+specimens:
+	$(UV) run python scripts/proof.py --all --publish
 
 qa:
 	$(UV) run python scripts/qa.py --family $(FAMILY)
