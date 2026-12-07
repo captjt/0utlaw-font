@@ -1,0 +1,21 @@
+[family]
+slug = "sans"
+name = "Outlaw Sans"
+version = "0.2.0"
+role = "sans"
+vendor_id = "0UTL"
+designer = "Jordan (0utlaw.xyz)"
+designer_url = "https://0utlaw.xyz"
+license = "SIL Open Font License 1.1"
+designspace = "sources/OutlawSans.designspace"
+features = "features/main.fea"
+generator = "design/generate_sources.py"
+
+[variable]
+filename = "OutlawSans[wght]"
+axes = ["wght"]
+
+[proof]
+headline = "Outlaw Sans"
+subheadline = "Humanist Editorial & UI Sans-Serif for 0utlaw.xyz and muse.0utlaw.xyz"
+pangram = "Sphinx of black quartz, judge my vow. 0123456789"

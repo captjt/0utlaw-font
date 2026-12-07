@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Outlaw Type Foundry — 0utlaw.xyz Specimen & Inspector</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-brand">
+        <span class="badge-zero">0</span>
+        <div>
+          <strong id="family-title">Outlaw Display</strong>
+          <span class="meta" id="family-meta">Loading build…</span>
+        </div>
+      </div>
+
+      <nav class="tabs" role="tablist" aria-label="Workspace views">
+        <button class="tab active" data-tab="brand" role="tab" aria-selected="true">0utlaw.xyz Preview</button>
+        <button class="tab" data-tab="tester" role="tab" aria-selected="false">Type Tester</button>
+        <button class="tab" data-tab="inspector" role="tab" aria-selected="false">Bezier Inspector</button>
+        <button class="tab" data-tab="proofs" role="tab" aria-selected="false">HarfBuzz Proofs</button>
+      </nav>
+
+      <div class="topbar-actions">
+        <select id="family-select" aria-label="Font family"></select>
+        <button id="reload-btn" class="pill-btn" title="Reload compiled font">Reload</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <!-- ================================================================
+           TAB 1: 0UTLAW.XYZ BRAND PREVIEW
+           ================================================================ -->
+      <section class="panel active" id="tab-brand">
+        <div class="holler-hero">
+          <svg class="ridges" viewBox="0 0 1440 320" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 205 L160 140 L310 178 L490 102 L680 162 L890 88 L1110 155 L1290 112 L1440 148 V320 H0Z" fill="#3a4e5b" opacity="0.65" />
+            <path d="M0 245 L180 185 L360 225 L580 160 L790 212 L1020 152 L1230 205 L1440 174 V320 H0Z" fill="#23323b" opacity="0.88" />
+            <path d="M0 282 L220 238 L460 264 L740 220 L1020 258 L1280 226 L1440 246 V320 H0Z" fill="#182329" />
+          </svg>
+
+          <div class="holler-hud">
+            <span class="chip">W A S D · Walk</span>
+            <span class="compass">
+              <span>W</span><span>NW</span><strong class="cardinal">N</strong><span>NE</span><span>E</span>
+            </span>
+            <span class="chip">Sheds <b>3 / 6</b></span>
+          </div>
+
+          <div class="holler-title-card">
+            <p class="eyebrow">BLUE RIDGE MOUNTAINS · VIRGINIA</p>
+            <h1 class="outlaw-display holler-h1" contenteditable="true" spellcheck="false"><span class="blaze-zero">0</span>utlaw</h1>
+            <p class="outlaw-display holler-sub" contenteditable="true" spellcheck="false">
+              Outlaw Holler — a walk through the woods, a rifle range, a sandlot, and a cabin workshop.
+            </p>
+            <div class="holler-cta">
+              <span class="btn-primary outlaw-display">Enter the Holler</span>
+              <span class="btn-ghost outlaw-display">Read Field Guide</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="brand-grid">
+          <article class="field-guide-card">
+            <p class="eyebrow">FIELD GUIDE · TRAILHEAD NOTEBOOK</p>
+            <h2 class="outlaw-display" contenteditable="true" spellcheck="false">Cabin Workshop &amp; Deer Stand</h2>
+            <p class="field-lead">
+              Testing how <strong>Outlaw Display</strong> holds up on the warm parchment card surface
+              (<code>#f3e9d2</code> / <code>#23190f</code>) at heading and callout sizes alongside body copy.
+            </p>
+            <div class="feature-compare">
+              <div>
+                <span class="mini-label">Default slashed zero (0utlaw native)</span>
+                <div class="outlaw-display sample-big">0utlaw.xyz · 0123456789</div>
+              </div>
+              <div>
+                <span class="mini-label">OpenType ss01 (Unslashed Zero)</span>
+                <div class="outlaw-display sample-big ss01">0utlaw.xyz · 0123456789</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="muse-card">
+            <p class="eyebrow">MUSE.0UTLAW.XYZ · DISPLAY + MONO PAIRING</p>
+            <div class="muse-brand outlaw-mono"><span class="muted">~/</span><span class="blaze-zero">0</span>utlaw<span class="cursor">_</span></div>
+            <h2 class="outlaw-display muse-h2" contenteditable="true" spellcheck="false">Designing a Custom Typeface for the Holler</h2>
+            <p class="muse-copy">
+              <strong>Outlaw Display</strong> drives headings while <strong>Outlaw Mono</strong> powers
+              terminal prompts, HUD badges, and code blocks with strict 600u cells and <code>calt</code> ligatures.
+            </p>
+            <pre class="code-sample outlaw-mono" contenteditable="true" spellcheck="false"><span class="kw">fn</span> track_ridge(pos: Vec3) -> Result&lt;f32, Error&gt; {
+  <span class="kw">if</span> pos.y &gt;= 100.0 &amp;&amp; pos.y &lt;= 300.0 &amp;&amp; tag != <span class="str">"fog"</span> {
+    <span class="kw">let</span> peak = Holler::elevation(0, pos) =&gt; Ok(peak);
+  } <span class="cmt">// 0utlaw.xyz · 1Il0O · 0123456789</span>
+}</pre>
+            <div class="weight-strip">
+              <span class="outlaw-mono" style="font-weight: 400">400 Regular</span>
+              <span class="outlaw-mono" style="font-weight: 600">600 SemiBold</span>
+              <span class="outlaw-mono" style="font-weight: 700">700 Bold</span>
+              <span class="outlaw-mono" style="font-weight: 800">800 ExtraBold</span>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: INTERACTIVE TYPE TESTER & WATERFALL
+           ================================================================ -->
+      <section class="panel" id="tab-tester">
+        <div class="controls-bar">
+          <label class="slider-ctl">
+            <span>Weight (<code>wght</code>) <b id="val-wght">700</b></span>
+            <input id="ctl-wght" type="range" min="400" max="900" step="1" value="700" />
+          </label>
+          <label class="slider-ctl">
+            <span>Size <b id="val-size">76px</b></span>
+            <input id="ctl-size" type="range" min="16" max="180" step="1" value="76" />
+          </label>
+          <label class="slider-ctl">
+            <span>Tracking <b id="val-track">0.00em</b></span>
+            <input id="ctl-track" type="range" min="-0.08" max="0.20" step="0.005" value="0" />
+          </label>
+          <label class="slider-ctl">
+            <span>Leading <b id="val-lh">1.08</b></span>
+            <input id="ctl-lh" type="range" min="0.85" max="1.8" step="0.02" value="1.08" />
+          </label>
+
+          <div class="toggles">
+            <label><input id="ctl-kern" type="checkbox" checked /> <code>kern</code></label>
+            <label><input id="ctl-calt" type="checkbox" checked /> <code>calt</code> (ligatures)</label>
+            <label><input id="ctl-ss01" type="checkbox" /> <code>ss01</code> (plain 0)</label>
+            <label><input id="ctl-ss02" type="checkbox" /> <code>ss02</code> (dot 0)</label>
+            <label><input id="ctl-case" type="checkbox" /> <code>case</code></label>
+            <select id="ctl-surface" aria-label="Surface theme">
+              <option value="parchment">Parchment</option>
+              <option value="ridge">Ridge Dark</option>
+              <option value="ink">Midnight Ink</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="preset-row">
+          <button class="preset-btn" data-text="0utlaw.xyz — Outlaw Holler">0utlaw Brand</button>
+          <button class="preset-btn" data-text="fn holler(x: i32) -> Result<0utlaw, Err> { if x != 0 && x >= 100 && x <= 300 { Holler::ok(x) => true } }&#10;// 0O 1Il 5S 8B {}[]() <> -> <- => != == <= >= ::">Code &amp; Ligatures</button>
+          <button class="preset-btn" data-text="Sphinx of black quartz, judge my vow. 0123456789">Pangram</button>
+          <button class="preset-btn" data-text="AV VA AW WA AY YA LT LV Ta Te To Va Ve Vo 0utlaw">Kerning Pairs</button>
+          <button class="preset-btn" data-text="ABCDEFGHIJKLMNOPQRSTUVWXYZ&#10;abcdefghijklmnopqrstuvwxyz&#10;0123456789 {}[]()<> != == => -> <= >= ::&#10;.,:;!?-–—_/\|'&quot;`^~&$%@#+=*">Full Charset</button>
+        </div>
+
+        <div id="tester-stage" class="tester-stage surface-parchment">
+          <div id="tester-editable" class="outlaw-display tester-editable" contenteditable="true" spellcheck="false">0utlaw.xyz — Outlaw Holler</div>
+        </div>
+
+        <div class="waterfall-card">
+          <div class="section-head">
+            <h3>Live Variable Waterfall</h3>
+            <span class="meta">Follows your active Weight &amp; OpenType toggles</span>
+          </div>
+          <div id="waterfall-list" class="waterfall-list"></div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: INTERACTIVE BEZIER & METRICS INSPECTOR
+           ================================================================ -->
+      <section class="panel" id="tab-inspector">
+        <div class="inspector-layout">
+          <aside class="glyph-sidebar">
+            <input id="glyph-filter" type="search" placeholder="Filter glyphs (e.g. zero, A, a)…" />
+            <div id="glyph-grid" class="glyph-picker-grid"></div>
+          </aside>
+
+          <div class="inspector-stage">
+            <div class="inspector-toolbar">
+              <div>
+                <h2 id="insp-name">zero</h2>
+                <span class="meta" id="insp-meta">U+0030 · width 640</span>
+              </div>
+              <label class="slider-ctl compact">
+                <span>Interpolate <code>wght</code> <b id="val-insp-wght">400</b></span>
+                <input id="ctl-insp-wght" type="range" min="400" max="900" step="1" value="400" />
+              </label>
+              <div class="toggles">
+                <label><input id="insp-fill" type="checkbox" checked /> Fill</label>
+                <label><input id="insp-nodes" type="checkbox" checked /> Nodes &amp; Handles</label>
+                <label><input id="insp-metrics" type="checkbox" checked /> Metrics</label>
+              </div>
+            </div>
+
+            <div class="svg-wrap">
+              <svg id="bezier-svg" viewBox="-120 -300 1000 1200" role="img" aria-label="Bezier glyph inspector"></svg>
+            </div>
+
+            <div id="insp-stats" class="insp-stats"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 4: HARFBUZZ CLI PROOFS
+           ================================================================ -->
+      <section class="panel" id="tab-proofs">
+        <div class="proofs-header">
+          <div>
+            <h2>HarfBuzz Rendered Proof Sheets</h2>
+            <p class="meta">Generated via <code>make proof</code> using system <code>hb-view</code> and <code>hb-shape</code>.</p>
+          </div>
+          <a id="proof-pdf-link" class="pill-btn" href="/proofs/display/specimen.pdf" target="_blank">Download Specimen PDF</a>
+        </div>
+        <div id="proofs-gallery" class="proofs-gallery"></div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="800" default="400"/>
+  </axes>
+  <sources>
+    <source filename="OutlawMono-Regular.ufo" name="OutlawMono-Regular" familyname="Outlaw Mono" stylename="Regular">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="OutlawMono-ExtraBold.ufo" name="OutlawMono-ExtraBold" familyname="Outlaw Mono" stylename="ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="OutlawMono-Regular" familyname="Outlaw Mono" stylename="Regular" filename="instances/OutlawMono-Regular.ufo" postscriptfontname="OutlawMono-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="OutlawMono-Medium" familyname="Outlaw Mono" stylename="Medium" filename="instances/OutlawMono-Medium.ufo" postscriptfontname="OutlawMono-Medium">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="OutlawMono-SemiBold" familyname="Outlaw Mono" stylename="SemiBold" filename="instances/OutlawMono-SemiBold.ufo" postscriptfontname="OutlawMono-SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="OutlawMono-Bold" familyname="Outlaw Mono" stylename="Bold" filename="instances/OutlawMono-Bold.ufo" postscriptfontname="OutlawMono-Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="OutlawMono-ExtraBold" familyname="Outlaw Mono" stylename="ExtraBold" filename="instances/OutlawMono-ExtraBold.ufo" postscriptfontname="OutlawMono-ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

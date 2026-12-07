@@ -1,0 +1,19 @@
+[project]
+name = "outlaw-font"
+version = "0.1.0"
+description = "Custom open-source typeface family for 0utlaw.xyz (Outlaw Display, with future Outlaw Mono and Outlaw Sans siblings)."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "cffsubr>=0.3.0",
+    "fontbakery>=0.13.0",
+    "fontmake>=3.10.0",
+    "fonttools[ufo,unicode,woff]>=4.55.0",
+    "pillow>=11.0.0",
+    "skia-pathops>=0.8.0",
+    "ufoLib2>=0.16.0",
+    "watchfiles>=1.0.0",
+]
+
+[tool.uv]
+package = false

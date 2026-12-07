@@ -1,0 +1,89 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+  <dict>
+    <key>ascender</key>
+    <integer>800</integer>
+    <key>capHeight</key>
+    <integer>710</integer>
+    <key>copyright</key>
+    <string>Copyright (c) 2026 Jordan (0utlaw.xyz), with Reserved Font Name Outlaw.</string>
+    <key>descender</key>
+    <integer>-210</integer>
+    <key>familyName</key>
+    <string>Outlaw Mono</string>
+    <key>openTypeHheaAscender</key>
+    <integer>940</integer>
+    <key>openTypeHheaDescender</key>
+    <integer>-270</integer>
+    <key>openTypeHheaLineGap</key>
+    <integer>0</integer>
+    <key>openTypeNameDescription</key>
+    <string>Outlaw Mono: a fixed-pitch coding &amp; terminal typeface crafted for 0utlaw.xyz and muse.0utlaw.xyz.</string>
+    <key>openTypeNameDesigner</key>
+    <string>Jordan (0utlaw.xyz)</string>
+    <key>openTypeNameDesignerURL</key>
+    <string>https://0utlaw.xyz</string>
+    <key>openTypeNameLicense</key>
+    <string>This Font Software is licensed under the SIL Open Font License, Version 1.1.</string>
+    <key>openTypeNameLicenseURL</key>
+    <string>https://openfontlicense.org</string>
+    <key>openTypeNameManufacturer</key>
+    <string>0utlaw.xyz</string>
+    <key>openTypeNameManufacturerURL</key>
+    <string>https://0utlaw.xyz</string>
+    <key>openTypeOS2Panose</key>
+    <array>
+      <integer>2</integer>
+      <integer>11</integer>
+      <integer>5</integer>
+      <integer>9</integer>
+      <integer>2</integer>
+      <integer>2</integer>
+      <integer>3</integer>
+      <integer>2</integer>
+      <integer>2</integer>
+      <integer>4</integer>
+    </array>
+    <key>openTypeOS2Selection</key>
+    <array>
+      <integer>7</integer>
+    </array>
+    <key>openTypeOS2TypoAscender</key>
+    <integer>800</integer>
+    <key>openTypeOS2TypoDescender</key>
+    <integer>-210</integer>
+    <key>openTypeOS2TypoLineGap</key>
+    <integer>90</integer>
+    <key>openTypeOS2VendorID</key>
+    <string>0UTL</string>
+    <key>openTypeOS2WeightClass</key>
+    <integer>400</integer>
+    <key>openTypeOS2WidthClass</key>
+    <integer>5</integer>
+    <key>openTypeOS2WinAscent</key>
+    <integer>940</integer>
+    <key>openTypeOS2WinDescent</key>
+    <integer>270</integer>
+    <key>postscriptFontName</key>
+    <string>OutlawMono-Regular</string>
+    <key>postscriptFullName</key>
+    <string>Outlaw Mono Regular</string>
+    <key>postscriptIsFixedPitch</key>
+    <true/>
+    <key>postscriptUnderlinePosition</key>
+    <integer>-110</integer>
+    <key>postscriptUnderlineThickness</key>
+    <integer>50</integer>
+    <key>styleName</key>
+    <string>Regular</string>
+    <key>unitsPerEm</key>
+    <integer>1000</integer>
+    <key>versionMajor</key>
+    <integer>0</integer>
+    <key>versionMinor</key>
+    <integer>2</integer>
+    <key>xHeight</key>
+    <integer>545</integer>
+  </dict>
+</plist>

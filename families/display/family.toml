@@ -1,0 +1,27 @@
+[family]
+slug = "display"
+name = "Outlaw Display"
+version = "0.2.0"
+vendor_id = "0UTL"
+designer = "Jordan (0utlaw.xyz)"
+designer_url = "https://0utlaw.xyz"
+license = "SIL Open Font License 1.1"
+designspace = "sources/OutlawDisplay.designspace"
+features = "features/main.fea"
+generator = "design/generate_sources.py"
+
+[variable]
+filename = "OutlawDisplay[wght]"
+axes = ["wght"]
+
+[proof]
+headline = "0utlaw"
+subheadline = "Outlaw Holler — Blue Ridge, Virginia"
+pangram = "Sphinx of black quartz, judge my vow. 0123456789"
+brand_lines = [
+  "0utlaw.xyz",
+  "Outlaw Holler",
+  "muse.0utlaw.xyz",
+  "~/0utlaw_  100-300 YDS",
+  "TRAILHEAD · CABIN · DEER STAND · OVERLOOK",
+]

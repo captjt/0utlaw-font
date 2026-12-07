@@ -1,0 +1,20 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Node / Bun
+node_modules/
+
+# Compiled font artifacts & generated proofs
+build/
+proofs/
+dist/
+*.log
+
+# OS / Editor
+.DS_Store
+.vscode/
+.idea/

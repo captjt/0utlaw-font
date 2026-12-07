@@ -1,0 +1,27 @@
+[family]
+slug = "mono"
+name = "Outlaw Mono"
+version = "0.2.0"
+is_mono = true
+vendor_id = "0UTL"
+designer = "Jordan (0utlaw.xyz)"
+designer_url = "https://0utlaw.xyz"
+license = "SIL Open Font License 1.1"
+designspace = "sources/OutlawMono.designspace"
+features = "features/main.fea"
+generator = "design/generate_sources.py"
+
+[variable]
+filename = "OutlawMono[wght]"
+axes = ["wght"]
+
+[proof]
+headline = "~/0utlaw_"
+subheadline = "Outlaw Mono — Coding & Terminal Monospace (600u)"
+pangram = "0O 1Il 5S 8B {}[]() != == => -> <= >= :: 0123456789"
+brand_lines = [
+  "const holler = (x: number): boolean => x != 0 && x >= 100;",
+  "fn track_ridge(pos: Vec3) -> Result<Elevation, Error> { Ok(pos.y) }",
+  "if (range <= 300 && target == \"steel\") { fire(); }",
+  "~/0utlaw_ $ make build FAMILY=mono  # 0123456789  1Il0O",
+]

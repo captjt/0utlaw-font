@@ -1,0 +1,59 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="300" maximum="800" default="400"/>
+  </axes>
+  <sources>
+    <source filename="OutlawSans-Light.ufo" name="OutlawSans-Light" familyname="Outlaw Sans" stylename="Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </source>
+    <source filename="OutlawSans-Regular.ufo" name="OutlawSans-Regular" familyname="Outlaw Sans" stylename="Regular">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="OutlawSans-ExtraBold.ufo" name="OutlawSans-ExtraBold" familyname="Outlaw Sans" stylename="ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="OutlawSans-Light" familyname="Outlaw Sans" stylename="Light" filename="instances/OutlawSans-Light.ufo" postscriptfontname="OutlawSans-Light">
+      <location>
+        <dimension name="Weight" xvalue="300"/>
+      </location>
+    </instance>
+    <instance name="OutlawSans-Regular" familyname="Outlaw Sans" stylename="Regular" filename="instances/OutlawSans-Regular.ufo" postscriptfontname="OutlawSans-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="OutlawSans-Medium" familyname="Outlaw Sans" stylename="Medium" filename="instances/OutlawSans-Medium.ufo" postscriptfontname="OutlawSans-Medium">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="OutlawSans-SemiBold" familyname="Outlaw Sans" stylename="SemiBold" filename="instances/OutlawSans-SemiBold.ufo" postscriptfontname="OutlawSans-SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="OutlawSans-Bold" familyname="Outlaw Sans" stylename="Bold" filename="instances/OutlawSans-Bold.ufo" postscriptfontname="OutlawSans-Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="OutlawSans-ExtraBold" familyname="Outlaw Sans" stylename="ExtraBold" filename="instances/OutlawSans-ExtraBold.ufo" postscriptfontname="OutlawSans-ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

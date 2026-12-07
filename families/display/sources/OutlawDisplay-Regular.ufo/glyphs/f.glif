@@ -1,0 +1,39 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<glyph name="f" format="2">
+  <advance width="400"/>
+  <unicode hex="0066"/>
+  <outline>
+    <contour>
+      <point x="136" y="0" type="line"/>
+      <point x="216" y="0" type="line"/>
+      <point x="216" y="660" type="line"/>
+      <point x="136" y="660" type="line"/>
+    </contour>
+    <contour>
+      <point x="372" y="746" type="curve"/>
+      <point x="372" y="808" type="line"/>
+      <point x="198" y="808"/>
+      <point x="136" y="705"/>
+      <point x="136" y="560" type="curve"/>
+      <point x="211" y="560" type="line"/>
+      <point x="211" y="669"/>
+      <point x="263" y="746"/>
+    </contour>
+    <contour>
+      <point x="44" y="454" type="line"/>
+      <point x="360" y="454" type="line"/>
+      <point x="360" y="520" type="line"/>
+      <point x="44" y="520" type="line"/>
+    </contour>
+    <contour>
+      <point x="77" y="0" type="line"/>
+      <point x="275" y="0" type="line"/>
+      <point x="281" y="6" type="line"/>
+      <point x="281" y="48" type="line"/>
+      <point x="275" y="54" type="line"/>
+      <point x="77" y="54" type="line"/>
+      <point x="71" y="48" type="line"/>
+      <point x="71" y="6" type="line"/>
+    </contour>
+  </outline>
+</glyph>

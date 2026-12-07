@@ -1,0 +1,37 @@
+# OpenType Layout Features for Outlaw Display
+# Canonical feature source included by UFO masters.
+
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+# Default zero (U+0030) in Outlaw Display is slashed for the 0utlaw.xyz mark.
+# Stylistic Set 01 swaps to the unslashed plain zero when needed in running copy.
+feature ss01 {
+    featureNames {
+        name "Unslashed Zero";
+    };
+    sub zero by zero.plain;
+} ss01;
+
+# Standard OpenType slashed zero feature (ensures zero.plain -> slashed zero if chained)
+feature zero {
+    sub zero.plain by zero;
+} zero;
+
+# Access All Alternates
+feature aalt {
+    feature ss01;
+    feature zero;
+} aalt;
+
+# Case-sensitive punctuation vertical shift for all-caps headlines
+feature case {
+    pos hyphen <0 90 0 0>;
+    pos endash <0 90 0 0>;
+    pos emdash <0 90 0 0>;
+    pos colon <0 65 0 0>;
+    pos parenleft <0 55 0 0>;
+    pos parenright <0 55 0 0>;
+    pos bracketleft <0 55 0 0>;
+    pos bracketright <0 55 0 0>;
+} case;

@@ -1,0 +1,10 @@
+{
+  "name": "outlaw-font",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "tester": "bun run tools/tester/server.ts",
+    "dev": "bun run tools/tester/server.ts --watch"
+  }
+}

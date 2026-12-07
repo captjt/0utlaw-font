@@ -1,0 +1,43 @@
+# OpenType Layout Features for Outlaw Sans v0.1.0
+# Humanist editorial & UI sans-serif.
+
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+# Editorial prose defaults to an unslashed proportional zero (e.g. 2026, 100–300).
+# Enable `zero` or `ss01` for Outlaw's signature slashed zero (`0utlaw`).
+feature zero {
+    sub zero by zero.slash;
+} zero;
+
+feature ss01 {
+    featureNames {
+        name "Outlaw Slashed Zero";
+    };
+    sub zero by zero.slash;
+} ss01;
+
+feature aalt {
+    feature zero;
+    feature ss01;
+} aalt;
+
+# Standard editorial ligatures (enabled by default in browsers & word processors)
+feature liga {
+    sub f i by fi;
+    sub f l by fl;
+} liga;
+
+# Case-sensitive punctuation vertical shift for all-caps labels & buttons
+feature case {
+    pos hyphen <0 85 0 0>;
+    pos endash <0 85 0 0>;
+    pos emdash <0 85 0 0>;
+    pos colon <0 60 0 0>;
+    pos parenleft <0 50 0 0>;
+    pos parenright <0 50 0 0>;
+    pos bracketleft <0 50 0 0>;
+    pos bracketright <0 50 0 0>;
+    pos braceleft <0 50 0 0>;
+    pos braceright <0 50 0 0>;
+} case;

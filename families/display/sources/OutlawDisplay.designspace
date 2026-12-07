@@ -1,0 +1,54 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<designspace format="5.0">
+  <axes>
+    <axis tag="wght" name="Weight" minimum="400" maximum="900" default="400"/>
+  </axes>
+  <sources>
+    <source filename="OutlawDisplay-Regular.ufo" name="OutlawDisplay-Regular" familyname="Outlaw Display" stylename="Regular">
+      <lib copy="1"/>
+      <groups copy="1"/>
+      <features copy="1"/>
+      <info copy="1"/>
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </source>
+    <source filename="OutlawDisplay-Black.ufo" name="OutlawDisplay-Black" familyname="Outlaw Display" stylename="Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </source>
+  </sources>
+  <instances>
+    <instance name="OutlawDisplay-Regular" familyname="Outlaw Display" stylename="Regular" filename="instances/OutlawDisplay-Regular.ufo" postscriptfontname="OutlawDisplay-Regular">
+      <location>
+        <dimension name="Weight" xvalue="400"/>
+      </location>
+    </instance>
+    <instance name="OutlawDisplay-Medium" familyname="Outlaw Display" stylename="Medium" filename="instances/OutlawDisplay-Medium.ufo" postscriptfontname="OutlawDisplay-Medium">
+      <location>
+        <dimension name="Weight" xvalue="500"/>
+      </location>
+    </instance>
+    <instance name="OutlawDisplay-SemiBold" familyname="Outlaw Display" stylename="SemiBold" filename="instances/OutlawDisplay-SemiBold.ufo" postscriptfontname="OutlawDisplay-SemiBold">
+      <location>
+        <dimension name="Weight" xvalue="600"/>
+      </location>
+    </instance>
+    <instance name="OutlawDisplay-Bold" familyname="Outlaw Display" stylename="Bold" filename="instances/OutlawDisplay-Bold.ufo" postscriptfontname="OutlawDisplay-Bold">
+      <location>
+        <dimension name="Weight" xvalue="700"/>
+      </location>
+    </instance>
+    <instance name="OutlawDisplay-ExtraBold" familyname="Outlaw Display" stylename="ExtraBold" filename="instances/OutlawDisplay-ExtraBold.ufo" postscriptfontname="OutlawDisplay-ExtraBold">
+      <location>
+        <dimension name="Weight" xvalue="800"/>
+      </location>
+    </instance>
+    <instance name="OutlawDisplay-Black" familyname="Outlaw Display" stylename="Black" filename="instances/OutlawDisplay-Black.ufo" postscriptfontname="OutlawDisplay-Black">
+      <location>
+        <dimension name="Weight" xvalue="900"/>
+      </location>
+    </instance>
+  </instances>
+</designspace>

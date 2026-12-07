@@ -1,0 +1,115 @@
+# OpenType Layout Features for Outlaw Mono v0.2.0
+# Fixed-width 600-unit monospace with 16 strict-grid coding ligatures (`calt`).
+
+languagesystem DFLT dflt;
+languagesystem latn dflt;
+
+# Default zero (U+0030) is Outlaw's signature slashed zero.
+feature ss01 {
+    featureNames {
+        name "Unslashed Zero";
+    };
+    sub zero by zero.plain;
+} ss01;
+
+feature ss02 {
+    featureNames {
+        name "Dotted Zero";
+    };
+    sub zero by zero.dot;
+} ss02;
+
+feature zero {
+    sub zero.plain by zero;
+    sub zero.dot by zero;
+} zero;
+
+feature aalt {
+    feature ss01;
+    feature ss02;
+    feature zero;
+} aalt;
+
+# Lookup 1: 3-cell coding ligatures (600 + 600 + 600 = 1800u exact grid).
+# Evaluated before 2-cell pairs so `===`, `!==`, `<->`, `...` match cleanly.
+lookup calt_triples {
+    # ===  strict equality
+    ignore sub equal equal' equal equal;
+    ignore sub equal' equal equal equal;
+    sub equal' equal equal by eq3a.spacer;
+    sub eq3a.spacer equal' equal by eq3b.spacer;
+    sub eq3a.spacer eq3b.spacer equal' by equal_equal_equal.liga;
+
+    # !==  strict inequality
+    sub exclam' equal equal by neq3a.spacer;
+    sub neq3a.spacer equal' equal by neq3b.spacer;
+    sub neq3a.spacer neq3b.spacer equal' by exclam_equal_equal.liga;
+
+    # <->  bidirectional arrow
+    sub less' hyphen greater by bi3a.spacer;
+    sub bi3a.spacer hyphen' greater by bi3b.spacer;
+    sub bi3a.spacer bi3b.spacer greater' by less_hyphen_greater.liga;
+
+    # ...  spread / ellipsis
+    ignore sub period period' period period;
+    sub period' period period by dot3a.spacer;
+    sub dot3a.spacer period' period by dot3b.spacer;
+    sub dot3a.spacer dot3b.spacer period' by period_period_period.liga;
+} calt_triples;
+
+# Lookup 2: 2-cell coding ligatures (600 + 600 = 1200u exact grid).
+lookup calt_pairs {
+    # ->  right arrow
+    sub hyphen' greater by hyphen.spacer;
+    sub hyphen.spacer greater' by hyphen_greater.liga;
+
+    # <-  left arrow
+    sub less' hyphen by less.spacer;
+    sub less.spacer hyphen' by less_hyphen.liga;
+
+    # =>  fat arrow
+    sub equal' greater by equal.spacer;
+    sub equal.spacer greater' by equal_greater.liga;
+
+    # !=  not equal
+    sub exclam' equal by exclam.spacer;
+    sub exclam.spacer equal' by exclam_equal.liga;
+
+    # ==  double equal
+    sub equal' equal by equal.spacer;
+    sub equal.spacer equal' by equal_equal.liga;
+
+    # <=  less than or equal
+    sub less' equal by less.spacer;
+    sub less.spacer equal' by less_equal.liga;
+
+    # >=  greater than or equal
+    sub greater' equal by greater.spacer;
+    sub greater.spacer equal' by greater_equal.liga;
+
+    # ::  scope resolution
+    sub colon' colon by colon.spacer;
+    sub colon.spacer colon' by colon_colon.liga;
+
+    # &&  logical AND
+    sub ampersand' ampersand by amp.spacer;
+    sub amp.spacer ampersand' by amp_amp.liga;
+
+    # ||  logical OR
+    sub bar' bar by bar.spacer;
+    sub bar.spacer bar' by bar_bar.liga;
+
+    # ..  range operator
+    sub period' period by period.spacer;
+    sub period.spacer period' by period_period.liga;
+
+    # //  comment slash pair
+    ignore sub slash slash' slash;
+    sub slash' slash by slash.spacer;
+    sub slash.spacer slash' by slash_slash.liga;
+} calt_pairs;
+
+feature calt {
+    lookup calt_triples;
+    lookup calt_pairs;
+} calt;
