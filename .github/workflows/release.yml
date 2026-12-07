@@ -63,3 +63,31 @@ jobs:
               --title "Outlaw v${VERSION}" \
               --notes-file dist/RELEASE-NOTES.md
           fi
+
+      - name: Update Homebrew cask on main
+        env:
+          VERSION: ${{ steps.meta.outputs.version }}
+        run: |
+          SHA=$(awk -v target="outlaw-v${VERSION}.zip" '$2 == target {print $1}' dist/SHA256SUMS.txt)
+          if [ -z "$SHA" ]; then
+            echo "Failed to find SHA-256 for outlaw-v${VERSION}.zip" >&2
+            exit 1
+          fi
+          git fetch origin main
+          git checkout -B main origin/main
+          python3 - "$VERSION" "$SHA" <<'PY'
+          import pathlib, re, sys
+          version, sha = sys.argv[1], sys.argv[2]
+          p = pathlib.Path("Casks/font-outlaw.rb")
+          txt = p.read_text(encoding="utf-8")
+          txt = re.sub(r'version "[^"]+"', f'version "{version}"', txt, count=1)
+          txt = re.sub(r'sha256 "[^"]+"', f'sha256 "{sha}"', txt, count=1)
+          p.write_text(txt, encoding="utf-8")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet Casks/font-outlaw.rb; then
+            git add Casks/font-outlaw.rb
+            git commit -m "chore: bump Homebrew cask to v${VERSION}"
+            git push origin main
+          fi

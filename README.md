@@ -10,6 +10,27 @@ See [docs/DESIGN-BRIEF.md](docs/DESIGN-BRIEF.md) for the typographic specificati
 
 ---
 
+## Install
+
+### macOS via Homebrew (tracks GitHub Releases)
+
+```sh
+brew tap captjt/0utlaw-font https://github.com/captjt/0utlaw-font
+brew install --cask font-outlaw
+```
+
+To update whenever a new release ships:
+
+```sh
+brew upgrade --cask font-outlaw
+```
+
+### Manual Download
+
+Download the latest archives (`outlaw-v*.zip` or individual family zips) from **[GitHub Releases](https://github.com/captjt/0utlaw-font/releases/latest)**.
+
+---
+
 ## Specimens (v0.1.0)
 
 Each family includes a 4-page HarfBuzz-rendered PDF specimen (brand sheet, size/weight waterfall, spacing & kerning proof, and complete glyph repertoire).
