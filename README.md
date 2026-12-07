@@ -16,6 +16,7 @@ See [docs/DESIGN-BRIEF.md](docs/DESIGN-BRIEF.md) for the typographic specificati
 
 ```sh
 brew tap captjt/0utlaw-font https://github.com/captjt/0utlaw-font
+brew trust captjt/0utlaw-font
 brew install --cask font-outlaw
 ```
 
