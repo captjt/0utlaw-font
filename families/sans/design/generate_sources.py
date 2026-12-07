@@ -38,7 +38,7 @@ from metrics import (  # noqa: E402
 FAMILY_NAME = "Outlaw Sans"
 POSTSCRIPT_PREFIX = "OutlawSans"
 VERSION_MAJOR = 0
-VERSION_MINOR = 2
+VERSION_MINOR = 1
 
 
 def build_ufo(m: SansMaster, features_text: str) -> Font:

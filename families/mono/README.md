@@ -2,11 +2,11 @@
 
 A strict 600-unit fixed-pitch variable coding & terminal monospace (`wght` 400–800) built as the sibling to **Outlaw Display** for `0utlaw.xyz`, `muse.0utlaw.xyz`, and local terminals.
 
-![Outlaw Mono v0.2.0 Specimen](../../docs/specimens/mono-specimen.png)
+![Outlaw Mono v0.1.0 Specimen](../../docs/specimens/mono-specimen.png)
 
 Download the full 4-page proof sheet: [mono-specimen.pdf](../../docs/specimens/mono-specimen.pdf)
 
-## Highlights (v0.2.0)
+## Highlights (v0.1.0)
 
 - **Strict 600u cell width** on every glyph (`post.isFixedPitch = 1`, PANOSE monospace)
 - **Full printable ASCII** (`U+0020`–`U+007E`) plus `·`, `–`, `—`

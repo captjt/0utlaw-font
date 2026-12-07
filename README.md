@@ -2,29 +2,29 @@
 
 A custom open-source typeface superfamily designed for **[0utlaw.xyz](https://0utlaw.xyz)** (*Outlaw Holler*) and **[muse.0utlaw.xyz](https://muse.0utlaw.xyz)**.
 
-- **Outlaw Display** *(v0.2.0)*: Variable slab-serif (`wght` 400–900) inspired by Blue Ridge trailhead timber signs, field-guide typography, and clean engineering — featuring a signature slashed `0` built natively into the default numeral (with unslashed `zero.plain` via OpenType `ss01`).
-- **Outlaw Sans** *(v0.2.0)*: 3-master variable humanist editorial & UI sans-serif (`wght` 300–800: Light, Regular, ExtraBold) with full printable ASCII, smart quotes & ellipsis, `fi`/`fl` editorial ligatures (`liga`), optical round/straight kerning, and Outlaw slashed `0` via `zero`/`ss01`.
-- **Outlaw Mono** *(v0.2.0)*: Strict 600-unit fixed-pitch variable coding & terminal monospace (`wght` 400–800) with full printable ASCII, slashed/plain/dotted zero alternates (`ss01`/`ss02`), and 16 grid-locked `calt` coding ligatures (`->`, `<-`, `<->`, `=>`, `!=`, `!==`, `==`, `===`, `<=`, `>=`, `::`, `&&`, `||`, `..`, `...`, `//`).
+- **Outlaw Display** *(v0.1.0)*: Variable slab-serif (`wght` 400–900) inspired by Blue Ridge trailhead timber signs, field-guide typography, and clean engineering — featuring a signature slashed `0` built natively into the default numeral (with unslashed `zero.plain` via OpenType `ss01`).
+- **Outlaw Sans** *(v0.1.0)*: 3-master variable humanist editorial & UI sans-serif (`wght` 300–800: Light, Regular, ExtraBold) with full printable ASCII, smart quotes & ellipsis, `fi`/`fl` editorial ligatures (`liga`), optical round/straight kerning, and Outlaw slashed `0` via `zero`/`ss01`.
+- **Outlaw Mono** *(v0.1.0)*: Strict 600-unit fixed-pitch variable coding & terminal monospace (`wght` 400–800) with full printable ASCII, slashed/plain/dotted zero alternates (`ss01`/`ss02`), and 16 grid-locked `calt` coding ligatures (`->`, `<-`, `<->`, `=>`, `!=`, `!==`, `==`, `===`, `<=`, `>=`, `::`, `&&`, `||`, `..`, `...`, `//`).
 
 See [docs/DESIGN-BRIEF.md](docs/DESIGN-BRIEF.md) for the typographic specification, shared 1000 UPM vertical metrics, and brand direction.
 
 ---
 
-## Specimens (v0.2.0)
+## Specimens (v0.1.0)
 
 Each family includes a 4-page HarfBuzz-rendered PDF specimen (brand sheet, size/weight waterfall, spacing & kerning proof, and complete glyph repertoire).
 
 ### Outlaw Display — [Full 4-page Specimen PDF](docs/specimens/display-specimen.pdf)
 
-![Outlaw Display v0.2.0 Specimen](docs/specimens/display-specimen.png)
+![Outlaw Display v0.1.0 Specimen](docs/specimens/display-specimen.png)
 
 ### Outlaw Sans — [Full 4-page Specimen PDF](docs/specimens/sans-specimen.pdf)
 
-![Outlaw Sans v0.2.0 Specimen](docs/specimens/sans-specimen.png)
+![Outlaw Sans v0.1.0 Specimen](docs/specimens/sans-specimen.png)
 
 ### Outlaw Mono — [Full 4-page Specimen PDF](docs/specimens/mono-specimen.pdf)
 
-![Outlaw Mono v0.2.0 Specimen](docs/specimens/mono-specimen.png)
+![Outlaw Mono v0.1.0 Specimen](docs/specimens/mono-specimen.png)
 
 ---
 
@@ -44,11 +44,12 @@ make sources FAMILY=display # Generate canonical UFO 3 masters + Designspace
 make build   FAMILY=display # Compile Variable (TTF/WOFF2) + Static (OTF/TTF/WOFF2)
 make proof   FAMILY=display # Render HarfBuzz PNG & PDF proof sheets into proofs/
 make specimens              # Refresh published PNG & PDF specimens in docs/specimens/
+make release VERSION=0.1.0  # Build, QA, and package downloadable zips into dist/
 make qa      FAMILY=display # Run interpolation checks, HarfBuzz feature checks & FontBakery
 make dev                    # Start watch-rebuild + live type-tester at http://127.0.0.1:4390
 ```
 
-Swap `FAMILY=display` for `FAMILY=sans` or `FAMILY=mono` to target any sibling family.
+Swap `FAMILY=display` for `FAMILY=sans` or `FAMILY=mono` to target any sibling family. Pushing a `v*` git tag (e.g. `git tag v0.1.0 && git push origin v0.1.0`) triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to build, QA, and publish downloadable archives automatically.
 
 ---
 
