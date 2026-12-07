@@ -42,9 +42,11 @@ draw_hook_arch = _p.draw_hook_arch
 draw_oval = _p.draw_oval
 draw_paren = _p.draw_paren
 draw_poly = _p.draw_poly
+draw_question_hook = _p.draw_question_hook
 draw_rect = _p.draw_rect
 draw_ring = _p.draw_ring
 draw_s_curve = _p.draw_s_curve
+draw_three_glyph = _p.draw_three_glyph
 draw_tilde = _p.draw_tilde
 draw_top_left_arch = _p.draw_top_left_arch
 draw_u_arch = _p.draw_u_arch
@@ -188,36 +190,18 @@ def g_two(pen, m: SansMaster) -> float:
 
 def g_three(pen, m: SansMaster) -> float:
     w = _w(570, m)
-    lsb = m.lsb + 4
+    lsb = m.lsb - 2
     rx = w - lsb
-    mid = CAP_HEIGHT * 0.53
-    draw_c_arc(
-        pen,
-        lsb + 14,
-        mid - m.bar * 0.44,
-        rx - 10,
-        CAP_HEIGHT + OVERSHOOT,
-        m.stem * 0.90,
-        m.bar * 0.94,
-        open_right=False,
-        gap_top=0.30,
-        gap_bot=0.22,
-        kappa=m.kappa,
-    )
-    draw_c_arc(
+    draw_three_glyph(
         pen,
         lsb,
         -OVERSHOOT,
         rx,
-        mid + m.bar * 0.44,
+        CAP_HEIGHT + OVERSHOOT,
         m.stem * 0.94,
-        m.bar * 0.96,
-        open_right=False,
-        gap_top=0.22,
-        gap_bot=0.30,
+        m.bar * 0.95,
         kappa=m.kappa,
     )
-    draw_rect(pen, w * 0.41, mid - m.bar * 0.42, rx - m.stem * 0.65, mid + m.bar * 0.42)
     return w
 
 
@@ -895,14 +879,22 @@ def g_exclam(pen, m: SansMaster) -> float:
 
 
 def g_question(pen, m: SansMaster) -> float:
-    w = _w(500, m)
-    cx = w * 0.5
-    lsb = m.lsb + 8
+    w = _w(510, m)
+    lsb = m.lsb + 2
     rx = w - lsb
-    r = m.lc_stem * 0.64
-    draw_oval(pen, cx - r, -4, cx + r, r * 2 - 4, kappa=0.60)
-    draw_c_arc(pen, lsb, CAP_HEIGHT * 0.42, rx, CAP_HEIGHT + OVERSHOOT, m.stem * 0.90, m.bar * 0.92, open_right=False, gap_top=0.26, gap_bot=0.24, kappa=m.kappa)
-    draw_rect(pen, cx - m.lc_stem * 0.48, r * 2.55, cx + m.lc_stem * 0.48, CAP_HEIGHT * 0.52)
+    r = m.lc_stem * 0.65
+    cx_dot = (lsb + rx) * 0.5 - (rx - lsb) * 0.02
+    draw_oval(pen, cx_dot - r, -4, cx_dot + r, r * 2 - 4, kappa=0.60)
+    draw_question_hook(
+        pen,
+        lsb,
+        r * 2.75,
+        rx,
+        CAP_HEIGHT + OVERSHOOT,
+        m.stem * 0.92,
+        m.bar * 0.94,
+        kappa=m.kappa,
+    )
     return w
 
 

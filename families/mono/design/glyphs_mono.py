@@ -28,9 +28,11 @@ from primitives import (
     draw_oval,
     draw_paren,
     draw_poly,
+    draw_question_hook,
     draw_rect,
     draw_ring,
     draw_s_curve,
+    draw_three_glyph,
     draw_tilde,
     draw_top_left_arch,
     draw_u_arch,
@@ -171,36 +173,18 @@ def g_two(pen, m: MonoMaster) -> None:
 
 
 def g_three(pen, m: MonoMaster) -> None:
-    """Balanced curved double-bowl `3` with open left terminals."""
+    """Single-contour curved double-bowl `3` with clean open left apertures."""
     lx, rx = _bounds(m, 6)
-    mid = CAP_HEIGHT * 0.53
-    draw_c_arc(
-        pen,
-        lx + 14,
-        mid - m.bar * 0.44,
-        rx - 10,
-        CAP_HEIGHT + OVERSHOOT,
-        m.stem * 0.90,
-        m.bar * 0.94,
-        open_right=False,
-        gap_top=0.30,
-        gap_bot=0.22,
-        kappa=m.kappa,
-    )
-    draw_c_arc(
+    draw_three_glyph(
         pen,
         lx,
         -OVERSHOOT,
         rx,
-        mid + m.bar * 0.44,
+        CAP_HEIGHT + OVERSHOOT,
         m.stem * 0.94,
-        m.bar * 0.96,
-        open_right=False,
-        gap_top=0.22,
-        gap_bot=0.30,
+        m.bar * 0.95,
         kappa=m.kappa,
     )
-    draw_rect(pen, CX - 40, mid - m.bar * 0.42, rx - m.stem * 0.65, mid + m.bar * 0.42)
 
 
 def g_four(pen, m: MonoMaster) -> None:
@@ -807,11 +791,20 @@ def g_exclam(pen, m: MonoMaster) -> None:
 
 
 def g_question(pen, m: MonoMaster) -> None:
-    lx, rx = _bounds(m, 14)
+    lx, rx = _bounds(m, 10)
     r = m.lc_stem * 0.66
-    draw_oval(pen, CX - r, -4, CX + r, r * 2 - 4, kappa=0.62)
-    draw_c_arc(pen, lx, CAP_HEIGHT * 0.42, rx, CAP_HEIGHT + OVERSHOOT, m.stem * 0.90, m.bar * 0.92, open_right=False, gap_top=0.26, gap_bot=0.24, kappa=m.kappa)
-    draw_rect(pen, CX - m.lc_stem * 0.48, r * 2.55, CX + m.lc_stem * 0.48, CAP_HEIGHT * 0.52)
+    cx_dot = (lx + rx) * 0.5 - (rx - lx) * 0.02
+    draw_oval(pen, cx_dot - r, -4, cx_dot + r, r * 2 - 4, kappa=0.62)
+    draw_question_hook(
+        pen,
+        lx,
+        r * 2.75,
+        rx,
+        CAP_HEIGHT + OVERSHOOT,
+        m.stem * 0.92,
+        m.bar * 0.94,
+        kappa=m.kappa,
+    )
 
 
 def g_hyphen(pen, m: MonoMaster) -> None:

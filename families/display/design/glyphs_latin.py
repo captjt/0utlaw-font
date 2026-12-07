@@ -30,10 +30,12 @@ from primitives import (
     draw_oval,
     draw_paren,
     draw_poly,
+    draw_question_hook,
     draw_rect,
     draw_ring,
     draw_s_curve,
     draw_slab,
+    draw_three_glyph,
     draw_top_left_arch,
     draw_u_arch,
 )
@@ -176,39 +178,18 @@ def g_two(pen, m: MasterParams) -> float:
 
 def g_three(pen, m: MasterParams) -> float:
     w = _w(600, m)
-    lsb = m.lsb_base + 8
+    lsb = m.lsb_base + 10
     rx = w - lsb
-    mid = CAP_HEIGHT * 0.53
-    # Upper open-left lobe
-    draw_c_arc(
-        pen,
-        lsb + 26,
-        mid - m.bar * 0.44,
-        rx - 14,
-        CAP_HEIGHT + OVERSHOOT,
-        m.stem * 0.88,
-        m.bar * 0.92,
-        open_right=False,
-        gap_top=0.20,
-        gap_bot=0.20,
-        kappa=m.kappa,
-    )
-    # Lower open-left lobe
-    draw_c_arc(
+    draw_three_glyph(
         pen,
         lsb,
         -OVERSHOOT,
         rx,
-        mid + m.bar * 0.44,
+        CAP_HEIGHT + OVERSHOOT,
         m.stem * 0.94,
         m.bar * 0.95,
-        open_right=False,
-        gap_top=0.20,
-        gap_bot=0.22,
         kappa=m.kappa,
     )
-    # Clean horizontal center tie tucked cleanly inside waist
-    draw_rect(pen, w * 0.39, mid - m.bar * 0.42, rx - m.stem * 0.72, mid + m.bar * 0.42)
     return w
 
 
@@ -1389,26 +1370,22 @@ def g_exclam(pen, m: MasterParams) -> float:
 
 
 def g_question(pen, m: MasterParams) -> float:
-    w = _w(520, m)
-    cx = w * 0.5
-    lsb = m.lsb_base + 14
+    w = _w(530, m)
+    lsb = m.lsb_base + 12
     rx = w - lsb
-    r = m.lc_stem * 0.64
-    draw_oval(pen, cx - r, -4, cx + r, r * 2 - 4, kappa=0.62)
-    draw_c_arc(
+    r = m.lc_stem * 0.65
+    cx_dot = (lsb + rx) * 0.5 - (rx - lsb) * 0.02
+    draw_oval(pen, cx_dot - r, -4, cx_dot + r, r * 2 - 4, kappa=0.62)
+    draw_question_hook(
         pen,
         lsb,
-        CAP_HEIGHT * 0.42,
+        r * 2.75,
         rx,
         CAP_HEIGHT + OVERSHOOT,
-        m.stem * 0.90,
-        m.bar * 0.92,
-        open_right=False,
-        gap_top=0.26,
-        gap_bot=0.24,
+        m.stem * 0.92,
+        m.bar * 0.94,
         kappa=m.kappa,
     )
-    draw_rect(pen, cx - m.lc_stem * 0.48, r * 2.55, cx + m.lc_stem * 0.48, CAP_HEIGHT * 0.52)
     return w
 
 

@@ -827,3 +827,215 @@ def draw_polyline_stroke(
     plist = list(pts)
     for (x0, y0), (x1, y1) in zip(plist, plist[1:]):
         draw_diag_bar(pen, x0, y0, x1, y1, width, horizontal_ends=False)
+
+
+def draw_three_glyph(
+    pen,
+    x0: float,
+    y0: float,
+    x1: float,
+    y1: float,
+    stroke_x: float,
+    stroke_y: float,
+    *,
+    kappa: float = 0.585,
+) -> None:
+    """Draw a true single-contour cubic-Bezier numeral `3` (CCW, interpolation-safe).
+
+    Produces clean open left apertures, a slightly narrower upper bowl, a fuller
+    grounded lower bowl, and a crisp waist transition with zero overlapping bar seams.
+    """
+    w = x1 - x0
+    h = y1 - y0
+    cx = (x0 + x1) * 0.5
+    mid = y0 + h * 0.525
+
+    sx = stroke_x * 0.96
+    sy = stroke_y * 0.95
+    wy = stroke_y * 0.46
+
+    ux0 = x0 + w * 0.05
+    ux1 = x1 - w * 0.04
+    lx0 = x0
+    lx1 = x1
+
+    # Horizontal left tip of the inner waist bar and outer right waist pinch
+    wx = x0 + w * 0.35
+    pinch_x = x1 - w * 0.24
+
+    y_bot_term = y0 + h * 0.21
+    y_top_term = y1 - h * 0.21
+    y_lo_belly = y0 + h * 0.255
+    y_hi_belly = y0 + h * 0.755
+
+    # Ensure inner vertical counters stay positive at Black 900
+    iy0 = y0 + sy
+    iy1 = y1 - sy
+    w_bot = mid - wy
+    w_top = mid + wy
+    ix_lo = max(wx + 24.0, lx1 - sx)
+    ix_hi = max(wx + 24.0, ux1 - sx)
+
+    # Outer perimeter (CCW): bottom-left -> bottom -> lower-right -> pinch ->
+    # upper-right -> top -> top-left -> step inward -> inner upper bowl ->
+    # inner waist tip -> inner lower bowl -> bottom-left inner -> close.
+    pen.moveTo(_round_pt(lx0, y_bot_term))
+    # Bottom-left terminal down to bottom crown
+    pen.curveTo(
+        _round_pt(lx0, y0 + h * 0.05),
+        _round_pt(cx - w * 0.32, y0),
+        _round_pt(cx, y0),
+    )
+    # Bottom crown up to lower-right outer belly
+    pen.curveTo(
+        _round_pt(cx + w * 0.34, y0),
+        _round_pt(lx1, y0 + h * 0.06),
+        _round_pt(lx1, y_lo_belly),
+    )
+    # Lower-right belly inward to outer waist pinch
+    pen.curveTo(
+        _round_pt(lx1, mid - h * 0.08),
+        _round_pt(pinch_x + w * 0.16, mid - h * 0.03),
+        _round_pt(pinch_x, mid),
+    )
+    # Outer waist pinch outward to upper-right outer belly
+    pen.curveTo(
+        _round_pt(pinch_x + w * 0.14, mid + h * 0.03),
+        _round_pt(ux1, mid + h * 0.08),
+        _round_pt(ux1, y_hi_belly),
+    )
+    # Upper-right belly up to top crown
+    pen.curveTo(
+        _round_pt(ux1, y1 - h * 0.06),
+        _round_pt(cx + w * 0.30, y1),
+        _round_pt(cx, y1),
+    )
+    # Top crown down to top-left outer terminal
+    pen.curveTo(
+        _round_pt(cx - w * 0.30, y1),
+        _round_pt(ux0, y1 - h * 0.05),
+        _round_pt(ux0, y_top_term),
+    )
+    # Top-left terminal cut
+    pen.lineTo(_round_pt(ux0 + sx * 0.94, y_top_term - sy * 0.10))
+    # Inner top-left up to inner top crown
+    pen.curveTo(
+        _round_pt(ux0 + sx * 0.94, iy1 - h * 0.03),
+        _round_pt(cx - w * 0.22, iy1),
+        _round_pt(cx, iy1),
+    )
+    # Inner top crown down to inner upper-right belly
+    pen.curveTo(
+        _round_pt(cx + w * 0.22, iy1),
+        _round_pt(ix_hi, iy1 - h * 0.04),
+        _round_pt(ix_hi, y_hi_belly),
+    )
+    # Inner upper-right belly down & left onto upper waist shelf
+    pen.curveTo(
+        _round_pt(ix_hi, w_top + h * 0.04),
+        _round_pt(cx + w * 0.14, w_top),
+        _round_pt(wx, w_top),
+    )
+    # Crisp vertical inner cut at waist tip
+    pen.lineTo(_round_pt(wx, w_bot))
+    # Lower waist shelf right & down into inner lower-right belly
+    pen.curveTo(
+        _round_pt(cx + w * 0.16, w_bot),
+        _round_pt(ix_lo, w_bot - h * 0.04),
+        _round_pt(ix_lo, y_lo_belly),
+    )
+    # Inner lower-right belly down to inner bottom crown
+    pen.curveTo(
+        _round_pt(ix_lo, iy0 + h * 0.04),
+        _round_pt(cx + w * 0.22, iy0),
+        _round_pt(cx, iy0),
+    )
+    # Inner bottom crown up to inner bottom-left terminal
+    pen.curveTo(
+        _round_pt(cx - w * 0.22, iy0),
+        _round_pt(lx0 + sx * 0.94, iy0 + h * 0.03),
+        _round_pt(lx0 + sx * 0.94, y_bot_term + sy * 0.10),
+    )
+    pen.closePath()
+
+
+def draw_question_hook(
+    pen,
+    x0: float,
+    y0_neck: float,
+    x1: float,
+    y1: float,
+    stroke_x: float,
+    stroke_y: float,
+    *,
+    kappa: float = 0.585,
+) -> None:
+    """Draw a true single-contour cubic-Bezier question mark hook + neck (CCW).
+
+    Starts at the bottom of the centered vertical neck, flares smoothly into the
+    upper-right bowl, arches over the crown to a clean open upper-left terminal,
+    and returns inside to the neck with zero disconnected seams.
+    """
+    w = x1 - x0
+    h = y1 - y0_neck
+    cx = (x0 + x1) * 0.5
+
+    sx = stroke_x * 0.94
+    sy = stroke_y * 0.94
+    ns = stroke_x * 0.90
+
+    cx_neck = cx - w * 0.02
+    nx0 = cx_neck - ns * 0.5
+    nx1 = cx_neck + ns * 0.5
+
+    y_neck_out = y0_neck + h * 0.15
+    y_neck_in = y0_neck + h * 0.22
+    y_belly = y1 - h * 0.285
+    y_term = y1 - h * 0.345
+
+    iy1 = y1 - sy
+    ix1 = max(nx1 + 18.0, x1 - sx)
+
+    # CCW contour
+    pen.moveTo(_round_pt(nx0, y0_neck))
+    pen.lineTo(_round_pt(nx1, y0_neck))
+    pen.lineTo(_round_pt(nx1, y_neck_out))
+    # Smooth S-flare from right side of neck up into outer right belly
+    pen.curveTo(
+        _round_pt(nx1, y_neck_out + h * 0.22),
+        _round_pt(x1, y_belly - h * 0.26),
+        _round_pt(x1, y_belly),
+    )
+    # Outer right belly up to top crown
+    pen.curveTo(
+        _round_pt(x1, y1 - h * 0.06),
+        _round_pt(cx + w * 0.30, y1),
+        _round_pt(cx, y1),
+    )
+    # Top crown down to open upper-left terminal
+    pen.curveTo(
+        _round_pt(cx - w * 0.32, y1),
+        _round_pt(x0, y1 - h * 0.08),
+        _round_pt(x0, y_term),
+    )
+    # Upper-left terminal cut
+    pen.lineTo(_round_pt(x0 + sx * 0.94, y_term - sy * 0.06))
+    # Inner upper-left up to inner top crown
+    pen.curveTo(
+        _round_pt(x0 + sx * 0.94, iy1 - h * 0.05),
+        _round_pt(cx - w * 0.22, iy1),
+        _round_pt(cx, iy1),
+    )
+    # Inner top crown down to inner right belly
+    pen.curveTo(
+        _round_pt(cx + w * 0.22, iy1),
+        _round_pt(ix1, iy1 - h * 0.05),
+        _round_pt(ix1, y_belly),
+    )
+    # Inner right belly down & smoothly back into left edge of neck
+    pen.curveTo(
+        _round_pt(ix1, y_belly - h * 0.22),
+        _round_pt(nx0, y_neck_in + h * 0.24),
+        _round_pt(nx0, y_neck_in),
+    )
+    pen.closePath()

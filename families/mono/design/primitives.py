@@ -28,9 +28,11 @@ draw_hook_arch = _base.draw_hook_arch
 draw_oval = _base.draw_oval
 draw_paren = _base.draw_paren
 draw_poly = _base.draw_poly
+draw_question_hook = _base.draw_question_hook
 draw_rect = _base.draw_rect
 draw_ring = _base.draw_ring
 draw_s_curve = _base.draw_s_curve
+draw_three_glyph = _base.draw_three_glyph
 draw_top_left_arch = _base.draw_top_left_arch
 draw_u_arch = _base.draw_u_arch
 
